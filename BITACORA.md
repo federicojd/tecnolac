@@ -95,6 +95,52 @@ La aplicación actual se inició a partir de planillas de cuentas corrientes de 
 
 **Nuevo requisito recibido:** formularios de fabricación por producto, con versiones históricas, materias primas y costos. Se recibió una imagen ilustrativa. El usuario confirmó que la primera columna numérica expresa porcentajes; falta confirmar el significado y la moneda de las columnas de costos. No se implementó ni publicó esta función y no se incorporan la imagen ni los valores de las formulaciones al repositorio público.
 
+## 2026-12-28 — Mockup de fórmulas para demostración (sólo desarrollo)
+
+**Solicitud:** preparar una pantalla ilustrativa para mostrar el día siguiente, sin esperar la confirmación de las columnas de costos.
+
+**Implementado:** acceso **Fórmulas · Demo** y enlace desde cada ficha de producto; composición ficticia que suma 100 %, cálculo de componentes para un lote en kg enteros, tres versiones navegables de ejemplo, resumen y espacio visual de notas de elaboración. Costos y moneda se muestran como pendientes. Los nombres de los productos provienen del catálogo local; los componentes y proporciones son inventados, no transcripciones de la imagen privada.
+
+**Referencias:** `gestion/formula_demo.go`, `gestion/web/formula_demo.html`, estilos, navegación y `gestion/formula_demo_test.go`.
+
+**Verificado:** pruebas Go y `go vet`; cálculo al modificar el lote, conservación de todos los registros y bloqueo del mockup en producción; login, composición, recálculo e historial comprobados en el navegador de desarrollo.
+
+**Alcance:** no persiste fórmulas, no registra fabricación y no descuenta materias primas. No hay nuevo esquema de datos. No se publicó en producción ni se subieron estos cambios a GitHub. El módulo real queda pendiente de definición, prueba y aprobación.
+
+## 2026-12-29 — Fórmula base dentro de la ficha (sólo desarrollo)
+
+**Solicitud:** continuar con una referencia de formulación dentro del producto Tecnofung como base documental del futuro módulo Fórmulas.
+
+**Implementado:** campo opcional `formula_base` en el producto, sección visible en la ficha y edición junto a sus datos. Se guarda en SQLite con auditoría y respaldo, con control de revisión. Los formularios anteriores no eliminan el campo y crear una variante no copia la referencia automáticamente. Sin tablas nuevas ni movimientos de producción o stock.
+
+**Carga local:** referencia parcial de la variante AAA del bloque superior de la fotografía, con los porcentajes legibles y las denominaciones dudosas indicadas para revisión. No se completan componentes, porcentajes faltantes, fechas ni precios por deducción. Los valores se conservan exclusivamente en la base privada local; no se incluyen en esta bitácora, en el código ni en el repositorio público.
+
+**Verificado:** pruebas Go y `go vet`; persistencia después de reabrir SQLite, auditoría, validación de tamaño, conflictos entre revisiones, conservación frente a formularios anteriores y ausencia de copia a variantes. Carga y lectura comprobadas en el navegador, guardado real comprobado en SQLite y demás campos de la ficha conservados.
+
+**Referencias:** `gestion/products.go`, `gestion/web/products.html`, estilos y `gestion/product_formula_base_test.go`. Desarrollo activo con versión `dev-20261229T162318Z-0e513bbe`. No se modificó producción ni se publicó en GitHub. El mockup anterior sigue separado y usa datos ficticios.
+
+## 2026-12-29 — Tabla editable de componentes de la fórmula base (sólo desarrollo)
+
+**Solicitud:** mostrar código, materia prima y porcentaje en la ficha y permitir editar cada componente.
+
+**Implementado:** tabla de lectura y edición por filas; alta en filas vacías y eliminación explícita al guardar; porcentaje desconocido diferenciado de cero; precisión decimal exacta de hasta cuatro decimales, límite por componente y suma máxima de 100 %. Se permite una composición parcial y se muestra su total conocido. El texto original permanece disponible aparte como referencia.
+
+**Persistencia:** campos opcionales `formula_components` y `formula_components_set` en el registro del producto. La tabla inicial se deriva de las líneas identificadas de la referencia; guardar la convierte a componentes estructurados sin cambiar el original. Formularios anteriores preservan los componentes; crear variantes no los copia. Quitar todas las filas no las vuelve a importar desde el texto. Sin tablas SQL nuevas ni cambios de producción o stock.
+
+**Verificado:** pruebas Go y `go vet`, conversión inicial, edición, alta y baja, preservación de campos y referencia, precisión, errores sin pérdida del formulario, persistencia al reiniciar y compatibilidad con formularios anteriores. Tabla, editor y guardado de Tecnofung comprobados en el navegador de desarrollo; almacenamiento y auditoría verificados directamente en SQLite.
+
+**Referencias:** `gestion/product_formula_table.go`, `gestion/product_formula_table_test.go`, `gestion/products.go`, `gestion/web/product_formula_table.html` y estilos. Versión local `dev-20261229T165401Z-90a3a0fa`. Fórmulas reales sólo en datos privados locales; sin publicación en producción ni GitHub.
+
+## 2026-12-29 — Publicación aprobada de la fórmula base
+
+**Autorización:** el usuario confirmó haber probado la fórmula base y pidió publicar sus cambios y actualizar GitHub.
+
+**Resultado:** release `20261229T170039Z-b126b612` publicada con `gestion/scripts/publicar.sh`; pruebas Go, `go vet`, compilación Linux, respaldo previo y verificación de versión en loopback y HTTPS completados. Los campos de referencia y componentes son opcionales dentro del registro de producto; no se crearon tablas SQL nuevas. El mockup ficticio sigue deshabilitado fuera de desarrollo.
+
+**Datos:** la publicación sólo envía programa, script de respaldo y manifiesto. La referencia privada cargada en desarrollo no se copia al VPS ni al repositorio público; se conserva la base de producción existente.
+
+**Nuevo pedido separado:** agregar una sección «Preparo» en la ficha del producto. No forma parte de esta publicación aprobada; se realizará primero en desarrollo para una nueva prueba y confirmación.
+
 ## Pendientes y decisiones para próximas funciones
 
 - Validar con el responsable de la empresa las monedas, signos y excepciones de las cuentas importadas.

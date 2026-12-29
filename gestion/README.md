@@ -175,3 +175,19 @@ La carpeta histórica `gestion/data` no se usa en desarrollo. `gestion/data-dev`
 El inicio de sesión y el encabezado de las páginas muestran la versión del ejecutable en uso. Desarrollo genera un identificador `dev-FECHAUTC-ID` en cada compilación mediante el iniciador; producción usa el identificador de release ya asignado por `publicar.sh`. Coincide con la cabecera `X-Tecnolac-Version`. Reiniciar desarrollo desde su iniciador para compilar cambios nuevos. El cambio visual se habilita primero en desarrollo y sólo llegará a producción tras confirmación explícita.
 
 La base local de desarrollo se cargó con una copia de los datos iniciales conservados en `gestion/data`, incluidos catálogo, producción y PDFs. El estado de prueba anterior quedó respaldado en `.build/dev-backups/20261229T011708Z-93fe9f72`. Esta copia no se sincroniza con producción y permanece excluida de Git.
+
+## Demostración de fórmulas (desarrollo)
+
+En `http://127.0.0.1:8092/formula-demo`, o desde **Fórmulas · Demo**, se puede elegir un producto, calcular cantidades para un lote de entre 1 y 100000 kg enteros y recorrer tres versiones ilustrativas. Materias primas y porcentajes son ficticios; los precios y la moneda quedan por confirmar. No guarda fórmulas, no modifica existencias ni genera producción. La ruta y sus accesos están deshabilitados fuera de desarrollo. También se accede desde la ficha de un producto. No contiene la imagen ni las formulaciones privadas recibidas.
+
+## Fórmula base en la ficha
+
+Cada producto dispone de una referencia editable de **Fórmula base**, de hasta 12000 caracteres, guardada en el campo opcional `formula_base` de su registro SQLite y en Actividad. Se conserva al editar otros campos o usar formularios anteriores que no lo incluyan; no se copia automáticamente al crear otra variante. Es una referencia documental, sin cálculo ni consumo de materias primas.
+
+En la ficha local de Tecnofung se cargó una transcripción parcial de la variante AAA de la imagen aportada, con porcentajes y datos pendientes. Se conserva sólo en la base privada de desarrollo, no en el código ni en los datos iniciales del repositorio. El mockup de Fórmulas sigue usando ejemplos ficticios y no toma esta referencia como receta.
+
+## Componentes editables de la fórmula base
+
+La ficha muestra una tabla de código, materia prima y porcentaje. **Editar componentes** permite editar, agregar usando las dos filas vacías o quitar marcando la casilla y guardando. Hasta 100 componentes, porcentajes entre 0 y 100 con hasta cuatro decimales, y suma máxima de 100 %. Los porcentajes desconocidos se dejan vacíos; se permite guardar una referencia parcial. El total se recalcula al guardar.
+
+La vista inicial se obtiene de las líneas identificadas de la referencia; al guardar queda estructurada en `formula_components` y se marca `formula_components_set`. El texto `formula_base` se conserva aparte, sin sobrescribirlo con las ediciones de la tabla. Quitar todas las filas no vuelve a importar la referencia original. Se conservan auditoría, respaldos y controles de revisión. No consume materias primas ni registra fabricación. La funcionalidad se publicó después de la aprobación del usuario; los datos privados de referencia permanecen en la base local, sin copiarse automáticamente al VPS.

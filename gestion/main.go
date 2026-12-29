@@ -61,6 +61,11 @@ type Total struct {
 	Count          int
 }
 type Page struct {
+	FormulaRows                                                                                                 []FormulaComponentInput
+	FormulaTotal                                                                                                string
+	FormulaUnknown                                                                                              int
+	FormulaComplete                                                                                             bool
+	FormulaDemo                                                                                                 *FormulaDemo
 	DocumentHistory                                                                                             []Document
 	CertificateAlerts                                                                                           []CertificateAlert
 	ExpiredCertificates, ExpiringCertificates                                                                   int
@@ -248,6 +253,10 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		s.post(w, r, sess)
+		return
+	}
+	if r.URL.Path == "/formula-demo" {
+		s.formulaDemoPage(w, r, sess)
 		return
 	}
 	d := s.store.snapshot()

@@ -14,27 +14,30 @@ import (
 )
 
 type Product struct {
-	ID            string `json:"id"`
-	Name          string `json:"name"`
-	Family        string `json:"family"`
-	Variant       string `json:"variant"`
-	Code          string `json:"code"`
-	Form          string `json:"form"`
-	Manufacturing string `json:"manufacturing"`
-	Description   string `json:"description"`
-	Use           string `json:"use"`
-	Application   string `json:"application"`
-	Presentation  string `json:"presentation"`
-	Unit          string `json:"unit"`
-	Antimold      string `json:"antimold"`
-	Natamycin     string `json:"natamycin"`
-	Status        string `json:"status"`
-	Notes         string `json:"notes"`
-	Pending       string `json:"pending"`
-	Source        string `json:"source"`
-	Revision      int    `json:"revision"`
-	CreatedAt     string `json:"created_at"`
-	UpdatedAt     string `json:"updated_at"`
+	FormulaComponents    []FormulaComponent `json:"formula_components,omitempty"`
+	FormulaComponentsSet bool               `json:"formula_components_set,omitempty"`
+	FormulaBase          string             `json:"formula_base,omitempty"`
+	ID                   string             `json:"id"`
+	Name                 string             `json:"name"`
+	Family               string             `json:"family"`
+	Variant              string             `json:"variant"`
+	Code                 string             `json:"code"`
+	Form                 string             `json:"form"`
+	Manufacturing        string             `json:"manufacturing"`
+	Description          string             `json:"description"`
+	Use                  string             `json:"use"`
+	Application          string             `json:"application"`
+	Presentation         string             `json:"presentation"`
+	Unit                 string             `json:"unit"`
+	Antimold             string             `json:"antimold"`
+	Natamycin            string             `json:"natamycin"`
+	Status               string             `json:"status"`
+	Notes                string             `json:"notes"`
+	Pending              string             `json:"pending"`
+	Source               string             `json:"source"`
+	Revision             int                `json:"revision"`
+	CreatedAt            string             `json:"created_at"`
+	UpdatedAt            string             `json:"updated_at"`
 }
 type ProductFamily struct {
 	Name  string
@@ -136,7 +139,7 @@ func validOption(v string, opts ...string) bool {
 	return false
 }
 func productFromForm(f url.Values) Product {
-	return Product{ID: f.Get("id"), Name: strings.TrimSpace(f.Get("name")), Family: strings.TrimSpace(f.Get("family")), Variant: strings.TrimSpace(f.Get("variant")), Code: strings.TrimSpace(f.Get("code")), Form: f.Get("form"), Manufacturing: strings.TrimSpace(f.Get("manufacturing")), Description: strings.TrimSpace(f.Get("description")), Use: strings.TrimSpace(f.Get("use")), Application: strings.TrimSpace(f.Get("application")), Presentation: strings.TrimSpace(f.Get("presentation")), Unit: f.Get("unit"), Antimold: f.Get("antimold"), Natamycin: f.Get("natamycin"), Status: f.Get("status"), Notes: strings.TrimSpace(f.Get("notes")), Pending: strings.TrimSpace(f.Get("pending"))}
+	return Product{ID: f.Get("id"), Name: strings.TrimSpace(f.Get("name")), Family: strings.TrimSpace(f.Get("family")), Variant: strings.TrimSpace(f.Get("variant")), Code: strings.TrimSpace(f.Get("code")), Form: f.Get("form"), Manufacturing: strings.TrimSpace(f.Get("manufacturing")), Description: strings.TrimSpace(f.Get("description")), Use: strings.TrimSpace(f.Get("use")), Application: strings.TrimSpace(f.Get("application")), Presentation: strings.TrimSpace(f.Get("presentation")), Unit: f.Get("unit"), Antimold: f.Get("antimold"), Natamycin: f.Get("natamycin"), Status: f.Get("status"), Notes: strings.TrimSpace(f.Get("notes")), Pending: strings.TrimSpace(f.Get("pending")), FormulaBase: strings.TrimSpace(f.Get("formula_base"))}
 }
 func validateProduct(p Product, d Database) error {
 	if p.Name == "" || p.Family == "" {
@@ -151,6 +154,9 @@ func validateProduct(p Product, d Database) error {
 		if len(v) > 5000 {
 			return fmt.Errorf("Los textos descriptivos deben tener hasta 5000 caracteres")
 		}
+	}
+	if len(p.FormulaBase) > 12000 {
+		return fmt.Errorf("La fórmula base debe tener hasta 12000 caracteres")
 	}
 	if !validOption(p.Status, "draft", "active", "archived") || !validOption(p.Antimold, "pending", "yes", "no") || !validOption(p.Natamycin, "pending", "yes", "no") || !validOption(p.Unit, "sin definir", "kg", "L", "unidad") || !validOption(p.Form, "Sin definir", "Polvo", "Líquido", "Sólido", "Otro") {
 		return fmt.Errorf("Revisá estado, formato, unidad y características del producto")
@@ -214,6 +220,9 @@ func (s *Server) productPage(w http.ResponseWriter, r *http.Request, sess Sessio
 			p.Product.ID = newID()
 			p.Product.Revision = 0
 			p.Product.Name = original.Name + " — nueva variante"
+			p.Product.FormulaBase = ""
+			p.Product.FormulaComponents = nil
+			p.Product.FormulaComponentsSet = false
 			p.Product.Code = ""
 			p.Product.Variant = ""
 			p.Product.Status = "draft"
@@ -231,6 +240,9 @@ func (s *Server) productPage(w http.ResponseWriter, r *http.Request, sess Sessio
 		w.Header().Set("Content-Type", "image/png")
 		_, _ = w.Write(b)
 		return
+	}
+	if p.Page == "product" || p.Page == "product-form" {
+		prepareFormulaTable(&p, p.Page == "product-form")
 	}
 	s.render(w, p, 200)
 }
@@ -251,6 +263,22 @@ func (s *Server) saveProduct(w http.ResponseWriter, r *http.Request, sess Sessio
 		}
 		if rev == 0 && len(incoming.ID) != 32 {
 			return fmt.Errorf("Identificador de alta inválido")
+		}
+		if old != nil {
+			if _, present := r.PostForm["formula_base"]; !present {
+				incoming.FormulaBase = old.FormulaBase
+			}
+		}
+		if r.PostForm.Get("formula_table") == "yes" {
+			rows, e := parseFormulaComponents(r.PostForm)
+			if e != nil {
+				return e
+			}
+			incoming.FormulaComponents = rows
+			incoming.FormulaComponentsSet = true
+		} else if old != nil {
+			incoming.FormulaComponents = old.FormulaComponents
+			incoming.FormulaComponentsSet = old.FormulaComponentsSet
 		}
 		if e := validateProduct(incoming, *d); e != nil {
 			return e
@@ -282,7 +310,12 @@ func (s *Server) saveProduct(w http.ResponseWriter, r *http.Request, sess Sessio
 	})
 	if err != nil {
 		incoming.Revision = rev
-		s.render(w, Page{Page: "product-form", Title: "Revisar producto", Product: incoming, Error: err.Error(), CSRF: sess.CSRF, Families: productFamilies(s.store.snapshot().Products), From: r.PostForm.Get("from")}, 400)
+		p := Page{Page: "product-form", Title: "Revisar producto", Product: incoming, Error: err.Error(), CSRF: sess.CSRF, Families: productFamilies(s.store.snapshot().Products), From: r.PostForm.Get("from")}
+		if r.PostForm.Get("formula_table") == "yes" {
+			p.FormulaRows = formulaRowsFromForm(r.PostForm)
+		}
+		prepareFormulaTable(&p, true)
+		s.render(w, p, 400)
 		return
 	}
 	http.Redirect(w, r, "/product?id="+url.QueryEscape(incoming.ID)+"&message="+url.QueryEscape("Producto guardado"), 303)
