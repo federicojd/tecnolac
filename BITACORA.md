@@ -93,7 +93,7 @@ La aplicación actual se inició a partir de planillas de cuentas corrientes de 
 
 **Privacidad y documentación:** las copias y respaldos locales siguen excluidos de Git. Guías actualizadas para distinguir los datos iniciales copiados del ejemplo ficticio de una instalación nueva.
 
-**Nuevo requisito recibido:** formularios de fabricación por producto, con versiones históricas, materias primas y costos. Se recibió una imagen ilustrativa; faltan confirmar unidades y significado de columnas. No se implementó ni publicó esta función y no se incorporan la imagen ni los valores de las formulaciones al repositorio público.
+**Nuevo requisito recibido:** formularios de fabricación por producto, con versiones históricas, materias primas y costos. Se recibió una imagen ilustrativa. El usuario confirmó que la primera columna numérica expresa porcentajes; falta confirmar el significado y la moneda de las columnas de costos. No se implementó ni publicó esta función y no se incorporan la imagen ni los valores de las formulaciones al repositorio público.
 
 ## Pendientes y decisiones para próximas funciones
 
