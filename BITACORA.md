@@ -57,6 +57,22 @@ La aplicación actual se inició a partir de planillas de cuentas corrientes de 
 
 **Referencias:** `gestion/environment.go`, `gestion/scripts/`, `gestion/deploy/activate-release.sh`, `gestion/deploy/README.md`.
 
+## 2026-12-28 — Confirmación obligatoria antes de publicar
+
+**Decisión del usuario:** todos los cambios se implementan y se prueban primero en desarrollo. La versión queda disponible en la Mac para su prueba. Sólo se publica en producción después de recibir su confirmación explícita para esos cambios.
+
+**Aplicación:** pedir una función, superar las pruebas o subir código a GitHub no equivale a autorizar su publicación. Se puede preparar y validar el paquete con `gestion/scripts/publicar.sh --preparar`, pero no ejecutar el despliegue ni modificar producción sin confirmación.
+
+**Documentación:** regla incorporada en `AGENTS.md` y en esta bitácora. Se revisó el diff de ambos archivos. Esta entrega sólo modifica documentación; no se realizó ningún despliegue ni se modificaron datos de desarrollo o producción.
+
+## 2026-12-28 — Publicación confirmada y actualización del repositorio
+
+**Autorización:** el usuario confirmó explícitamente publicar los cambios en producción y actualizar GitHub. Los cambios pendientes eran las reglas de aprobación en `AGENTS.md` y esta bitácora; no había modificaciones funcionales del programa.
+
+**Resultado:** publicación ejecutada con `gestion/scripts/publicar.sh`. Release activa: `20261229T010835Z-2021cb2b`. Pruebas Go y `go vet` superados, compilación Linux completada y respaldo previo realizado. La versión quedó verificada en loopback y por HTTPS. No se transfirieron bases ni PDFs; los datos permanecen en `/srv/tecnolac/data`.
+
+**Repositorio:** actualización de la documentación en `main`. Las próximas publicaciones siguen requiriendo una nueva confirmación explícita para los cambios correspondientes.
+
 ## Pendientes y decisiones para próximas funciones
 
 - Validar con el responsable de la empresa las monedas, signos y excepciones de las cuentas importadas.
