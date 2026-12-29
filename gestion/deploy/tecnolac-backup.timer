@@ -1,0 +1,7 @@
+[Unit]
+Description=Respaldo diario Tecnolac
+[Timer]
+OnCalendar=*-*-* 03:00:00 America/Argentina/Buenos_Aires
+Persistent=true
+[Install]
+WantedBy=timers.target

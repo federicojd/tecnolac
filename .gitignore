@@ -1,0 +1,18 @@
+.build/
+gestion/data/
+gestion/data-dev/
+tecnolac-gestion
+**/__pycache__/
+.DS_Store
+
+# Private source documents and historical operational notes
+archivos/
+tmp/
+tecnolac
+Tecnolac - Administracion/
+gestion/docs/Analisis-importacion.md
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key

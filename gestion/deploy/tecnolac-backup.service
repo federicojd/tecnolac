@@ -1,0 +1,12 @@
+[Unit]
+Description=Respaldo diario Tecnolac SQLite y PDFs
+[Service]
+Type=oneshot
+User=tecnolac
+Group=tecnolac
+ExecStart=/opt/tecnolac/current/backup.sh
+UMask=0077
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/tecnolac

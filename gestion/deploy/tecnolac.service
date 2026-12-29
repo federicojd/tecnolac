@@ -1,0 +1,26 @@
+[Unit]
+Description=Tecnolac Gestion
+After=network.target
+
+[Service]
+Type=simple
+User=tecnolac
+Group=tecnolac
+WorkingDirectory=/srv/tecnolac
+Environment=TECNOLAC_ENV=production
+EnvironmentFile=/etc/tecnolac/production.env
+Environment=TZ=America/Argentina/Buenos_Aires
+Environment=TECNOLAC_PUBLIC_URL=https://tecnolac.neoapps.com.br
+ExecStart=/opt/tecnolac/current/tecnolac-gestion -data /srv/tecnolac/data -port 8092
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/tecnolac
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target
