@@ -16,9 +16,9 @@ Requiere Go 1.25 o superior y Python 3. Doble clic en **Iniciar Desarrollo Tecno
 ./gestion/scripts/desarrollo.sh
 ```
 
-El comando compila la versión local, crea `gestion/data-dev` una sola vez con dos cuentas ficticias y abre el navegador. Los registros de prueba se conservan entre reinicios. Detener con Control+C; volver a ejecutar para compilar los cambios.
+El comando compila la versión local y abre el navegador. En una instalación nueva crea `gestion/data-dev` con dos cuentas ficticias; en esta Mac ya se cargó, por pedido del usuario, una copia independiente de los datos iniciales locales. Los registros de prueba se conservan entre reinicios. Detener con Control+C; volver a ejecutar para compilar los cambios.
 
-Acceso local: usuario `tecnolac`, contraseña `tecnolac-dev`. La contraseña de producción se configura en el VPS y no se publica.
+Acceso local: usuario `tecnolac`, contraseña `tecnolac-dev`. La base puede contener copias de datos iniciales para pruebas; no se sincroniza con producción. La contraseña de producción se configura en el VPS y no se publica.
 
 ## Publicar
 

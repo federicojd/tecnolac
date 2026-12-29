@@ -22,3 +22,5 @@
 .certificate-alerts .table-wrap{overflow-x:auto}
 
 .development-banner{background:#fff0cf;color:#6b4b00;padding:10px 16px;text-align:center;font-size:13px;font-weight:650;border-bottom:1px solid #dfc17b}
+
+.version-info{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:0}.app-version{font-size:11px;letter-spacing:0;text-transform:none;color:#627369;overflow-wrap:anywhere}.version-info .local-dot{display:inline}@media(max-width:760px){.topbar{flex-wrap:wrap;gap:10px}.version-info{align-items:flex-start}.app-version{font-size:10px}}

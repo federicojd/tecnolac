@@ -8,7 +8,7 @@ Documento de continuidad funcional y técnica. Se actualiza con cada función, c
 - Interfaz HTML/CSS renderizada en servidor; sin Node.js ni frontend separado.
 - SQLite mediante `modernc.org/sqlite`; PDFs inmutables en una carpeta administrada.
 - Producción: https://tecnolac.neoapps.com.br, detrás de Nginx, con HTTPS.
-- Desarrollo: Mac, `gestion/data-dev`, base independiente con cuentas ficticias.
+- Desarrollo: Mac, `gestion/data-dev`, base independiente con una copia de los datos iniciales locales; el estado de prueba previo quedó respaldado.
 - Código: https://github.com/federicojd/tecnolac.
 - Contraseñas reales, bases, planillas, PDFs empresariales y notas privadas fuera del repositorio.
 
@@ -72,6 +72,28 @@ La aplicación actual se inició a partir de planillas de cuentas corrientes de 
 **Resultado:** publicación ejecutada con `gestion/scripts/publicar.sh`. Release activa: `20261229T010835Z-2021cb2b`. Pruebas Go y `go vet` superados, compilación Linux completada y respaldo previo realizado. La versión quedó verificada en loopback y por HTTPS. No se transfirieron bases ni PDFs; los datos permanecen en `/srv/tecnolac/data`.
 
 **Repositorio:** actualización de la documentación en `main`. Las próximas publicaciones siguen requiriendo una nueva confirmación explícita para los cambios correspondientes.
+
+## 2026-12-28 — Versión visible de la aplicación (sólo desarrollo)
+
+**Implementado:** versión del ejecutable visible en el login y en el encabezado, junto al entorno. Se reutiliza el identificador `buildVersion` de la cabecera `X-Tecnolac-Version`. El iniciador local asigna una versión `dev-FECHAUTC-ID` nueva a cada compilación; el flujo de producción ya asigna el identificador de release.
+
+**Referencias:** `gestion/main.go`, `gestion/web/layout.html`, `gestion/web/style.css`, `gestion/scripts/desarrollo.sh` y `gestion/version_test.go`.
+
+**Verificado:** pruebas Go y `go vet` superados; coincidencia entre versión HTML y cabecera en ambos entornos mediante pruebas, incluido login y páginas autenticadas. Login y encabezado comprobados en el navegador local. Desarrollo disponible con versión `dev-20261229T011215Z-c64b6a31`.
+
+**Publicación:** pendiente de prueba y confirmación explícita del usuario. No se modificó el VPS ni se ejecutó el despliegue. Sin cambios en datos o credenciales; las contraseñas reales no se registran aquí.
+
+## 2026-12-28 — Versión visible publicada y datos iniciales en desarrollo
+
+**Autorización:** el usuario aprobó la versión visible después de probarla y pidió publicarla, actualizar GitHub y cargar datos iniciales en desarrollo.
+
+**Producción:** publicación completada con pruebas Go, `go vet`, compilación Linux y respaldo previo. Release `20261229T011650Z-21e532fa`, verificada en loopback y HTTPS; versión visible comprobada en el login web. No se transfirieron bases ni PDFs al VPS.
+
+**Desarrollo:** copia consistente de SQLite desde la carpeta histórica local `gestion/data`, junto a los PDFs y la imagen de origen del catálogo, instalada en `gestion/data-dev` con marca `development`. Integridad SQLite y hashes de los PDFs comprobados. Base anterior completa conservada en `.build/dev-backups/20261229T011708Z-93fe9f72`. Datos iniciales y versión `dev-20261229T011723Z-609cb28d` comprobados en el navegador. No se descargaron datos del VPS para esta operación ni se sincronizan ambos entornos.
+
+**Privacidad y documentación:** las copias y respaldos locales siguen excluidos de Git. Guías actualizadas para distinguir los datos iniciales copiados del ejemplo ficticio de una instalación nueva.
+
+**Nuevo requisito recibido:** formularios de fabricación por producto, con versiones históricas, materias primas y costos. Se recibió una imagen ilustrativa; faltan confirmar unidades y significado de columnas. No se implementó ni publicó esta función y no se incorporan la imagen ni los valores de las formulaciones al repositorio público.
 
 ## Pendientes y decisiones para próximas funciones
 

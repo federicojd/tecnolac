@@ -4,12 +4,12 @@
 
 | Entorno | Inicio | Datos | Identificación |
 |---|---|---|---|
-| Mac, desarrollo | `gestion/scripts/desarrollo.sh` | `gestion/data-dev/` | Banner DESARROLLO y datos ficticios |
+| Mac, desarrollo | `gestion/scripts/desarrollo.sh` | `gestion/data-dev/` | Banner DESARROLLO y base independiente |
 | VPS, producción | `tecnolac.service` | `/srv/tecnolac/data/` | Marca PRODUCCIÓN y acceso HTTPS |
 
 Cada carpeta tiene `.tecnolac-environment`. El programa rechaza un entorno incompatible. Producción requiere su base SQLite existente y una contraseña privada; no inicializa datos desde JSON ni incorpora precargas nuevas durante el arranque.
 
-La carpeta histórica `gestion/data/` se conserva en la Mac. No se usa para desarrollo ni se publica. El inicializador local no descarga ni copia la base de producción.
+La carpeta histórica `gestion/data/` se conserva en la Mac. No se usa directamente como base de desarrollo ni se publica. Por pedido del usuario se instaló una copia inicial independiente en `gestion/data-dev`. El inicializador local no descarga ni copia la base de producción.
 
 ## Publicación normal
 

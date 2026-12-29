@@ -108,7 +108,7 @@ type Page struct {
 }
 
 func funcs() template.FuncMap {
-	return template.FuncMap{"environmentLabel": environmentLabel, "development": func() bool { return environment() == "development" }, "remote": func() bool { return os.Getenv("TECNOLAC_PUBLIC_URL") != "" }, "money": money, "date": func(s string) string {
+	return template.FuncMap{"appVersion": func() string { return buildVersion }, "environmentLabel": environmentLabel, "development": func() bool { return environment() == "development" }, "remote": func() bool { return os.Getenv("TECNOLAC_PUBLIC_URL") != "" }, "money": money, "date": func(s string) string {
 		if d, e := time.Parse("2006-01-02", s); e == nil {
 			return d.Format("02/01/2006")
 		}

@@ -18,7 +18,12 @@ if [ -n "$headers" ]; then
   exit 1
 fi
 python3 gestion/scripts/init-dev.py
-(cd gestion && go build -o "$BASE/.build/tecnolac-dev" .)
+dev_version=$(python3 - <<'PYVERSION'
+import datetime,uuid
+print('dev-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:8])
+PYVERSION
+)
+(cd gestion && go build -ldflags "-X main.buildVersion=$dev_version" -o "$BASE/.build/tecnolac-dev" .)
 "$BASE/.build/tecnolac-dev" -data "$BASE/gestion/data-dev" -port 8092 &
 app_pid=$!
 trap 'kill "$app_pid" 2>/dev/null || true' EXIT

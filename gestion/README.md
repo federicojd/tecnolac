@@ -7,7 +7,7 @@ Aplicación en Go con almacenamiento SQLite a partir de los dos archivos `archiv
 Desarrollo: desde la carpeta principal, doble clic en `Iniciar Desarrollo Tecnolac.command` o ejecutar `./gestion/scripts/desarrollo.sh`. Abrir http://127.0.0.1:8092. Producción: https://tecnolac.neoapps.com.br. Ver `deploy/README.md` para publicar.
 
 - Usuario fijo: **tecnolac**
-- Desarrollo: contraseña **tecnolac-dev** (sólo datos ficticios).
+- Desarrollo: contraseña **tecnolac-dev** (base local independiente para pruebas).
 - Producción: contraseña privada configurada en `/etc/tecnolac/production.env`, fuera del código y del repositorio.
 
 El acceso de desarrollo es ficticio; la credencial existente de producción se conserva en configuración privada. En modo local, el servidor escucha únicamente en esta Mac. En el VPS, Nginx publica el servicio por HTTPS en https://tecnolac.neoapps.com.br. La sesión dura hasta ocho horas y se invalida al reiniciar el servidor. La ventana de Terminal debe permanecer abierta. Para detener, Control+C.
@@ -169,3 +169,9 @@ Sitio: **https://tecnolac.neoapps.com.br**. Conexión de administración: `ssh d
 - Archivos de servicio, Nginx y backup conservados en `gestion/deploy/`.
 
 La carpeta histórica `gestion/data` no se usa en desarrollo. `gestion/data-dev` contiene las pruebas locales. La Mac y el VPS son bases independientes: **usar el sitio del VPS para los registros de trabajo desde el despliegue**. No hay sincronización bidireccional automática. Para restaurar un archivo diario, detener el servicio, conservar la carpeta anterior y recuperar `tecnolac.db`, `documentos/` y la imagen de origen en una carpeta de datos limpia con propietario `tecnolac`, sin WAL/SHM anteriores; luego iniciar y verificar integridad y documentos.
+
+## Versión visible
+
+El inicio de sesión y el encabezado de las páginas muestran la versión del ejecutable en uso. Desarrollo genera un identificador `dev-FECHAUTC-ID` en cada compilación mediante el iniciador; producción usa el identificador de release ya asignado por `publicar.sh`. Coincide con la cabecera `X-Tecnolac-Version`. Reiniciar desarrollo desde su iniciador para compilar cambios nuevos. El cambio visual se habilita primero en desarrollo y sólo llegará a producción tras confirmación explícita.
+
+La base local de desarrollo se cargó con una copia de los datos iniciales conservados en `gestion/data`, incluidos catálogo, producción y PDFs. El estado de prueba anterior quedó respaldado en `.build/dev-backups/20261229T011708Z-93fe9f72`. Esta copia no se sincroniza con producción y permanece excluida de Git.
